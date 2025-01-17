@@ -27,14 +27,21 @@ A HardwareMap also contains an associated application context in which it was in
 Retrieving devices from a HardwareMap will initialize them if they have not already been initialized, which may take some time. As a result, you should ONLY access a HardwareMap from the Init phase of your OpMode.
 
 **com.qualcomm.robotcore.hardware.PIDCoefficients**\
+public class PIDCoefficients extends Object\
+PIDCoefficients conveys a set of configuration parameters for a PID algorithm.\
 
 **com.qualcomm.robotcore.hardware.PIDFCoefficients**\
 public class PIDFCoefficients extends Object\
 PIDFCoefficients conveys a set of configuration parameters for a PIDF algorithm, a PID algorithm which includes an additional feed-forward term. Optionally, coefficients for the original Expansion Hub "Legacy PID" alogrithm may also be indicated.
 
 **com.qualcomm.robotcore.hardware.configuration.typecontainers.MotorConfigurationType**\
+public final class MotorConfigurationType extends UserConfigurationType\
+MotorConfigurationType contains the amalgamated set of information that is known about a given type of motor.\
 
 **com.qualcomm.robotcore.hardware.DcMotorController**\
+public interface DcMotorController extends HardwareDevice\
+Interface for working with DC Motor Controllers\
+Different DC motor controllers will implement this interface.
 
 **com.qualcomm.robotcore.hardware.DcMotorEx**\
 public interface DcMotorEx extends DcMotor\
@@ -53,6 +60,14 @@ public interface Servo extends HardwareDevice\
 Instances of Servo interface provide access to servo hardware devices.
 
 **com.qualcomm.robotcore.hardware.Gamepad**\
+public class Gamepad extends RobocolParsableBase\
+Monitor a hardware gamepad.\
+The buttons, analog sticks, and triggers are represented a public member variables that can be read from or written to directly.\
+Analog sticks are represented as floats that range from -1.0 to +1.0. They will be 0.0 while at rest. The horizontal axis is labeled x, and the vertical axis is labeled y.\
+Triggers are represented as floats that range from 0.0 to 1.0. They will be at 0.0 while at rest.\
+Buttons are boolean values. They will be true if the button is pressed, otherwise they will be false.\
+The codes KEYCODE_BUTTON_SELECT and KEYCODE_BACK are both be handled as a "back" button event. Older Android devices (Kit Kat) map a Logitech F310 "back" button press to a KEYCODE_BUTTON_SELECT event. Newer Android devices (Marshmallow or greater) map this "back" button press to a KEYCODE_BACK event. Also, the REV Robotics Gamepad (REV-31-1159) has a "select" button instead of a "back" button on the gamepad.\
+The dpad is represented as 4 buttons, dpad_up, dpad_down, dpad_left, and dpad_right
 
 **com.qualcomm.robotcore.hardware.VoltageSensor**\
 public interface VoltageSensor extends HardwareDevice\
@@ -85,8 +100,13 @@ Of those, the first (the gravity-corrected absolute orientation vector) is argua
 The coordinate axes match the specification figure under section 3.4 Axis remap (at the bottom of page 26 in Revision 1.8) with the x-axis and y-axis flipped, and angles are measured with the right-hand rule. This convention matches the REV Hub documentation.\
 
 **com.qualcomm.robotcore.hardware.CRServo**\
+public interface CRServo extends DcMotorSimple\
+CRServo is the central interface supported by continuous rotation servos
 
 **com.qualcomm.robotcore.hardware.ServoController**\
+public interface ServoController extends HardwareDevice\
+Interface for working with Servo Controllers\
+Different servo controllers will implement this interface.
 
 **com.qualcomm.robotcore.eventloop.opmode.Disabled**\
 Provides a way to temporarily disable an OpMode annotated with Autonomous or TeleOp from showing up on the driver station OpMode list.
